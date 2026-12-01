@@ -32,7 +32,7 @@
     <!-- ===== METAS ===== -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Programador freelance en Buenos Aires, Argentina. Desarrollo web a medida: landing pages, sitios corporativos, e-commerce y apps. Precios desde $200.000. Presupuestá tu proyecto hoy." />
+    <meta name="description" content="Programador freelance en Buenos Aires, Argentina. Desarrollo web a medida: landing pages, sitios corporativos, e-commerce y apps. Precios desde $320.000. Presupuestá tu proyecto hoy." />
     <meta name="keywords" content="desarrollo web, landing page, página web, sitio web corporativo, e-commerce, tienda online, apps, programación, diseño web, Argentina, CABA, Buenos Aires, freelancer web, desarrollador web, programador freelance Argentina, cuánto cuesta una página web" />
     <meta name="author" content="Rodríguez Germán" />
     <meta name="robots" content="index, follow" />
@@ -172,8 +172,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "ARS",
-        "price": "200000",
-        "description": "Desde $200.000 ARS"
+        "price": "320000",
+        "description": "Desde $320.000 ARS"
       }
     }
     </script>
@@ -193,8 +193,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "ARS",
-        "price": "400000",
-        "description": "Desde $400.000 ARS"
+        "price": "830000",
+        "description": "Desde $830.000 ARS"
       }
     }
     </script>
@@ -214,8 +214,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "ARS",
-        "price": "530000",
-        "description": "Desde $530.000 ARS"
+        "price": "1280000",
+        "description": "Desde $1.280.000 ARS"
       }
     }
     </script>
@@ -235,8 +235,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "ARS",
-        "price": "1500000",
-        "description": "Desde $1.500.000 ARS"
+        "price": "3840000",
+        "description": "Desde $3.840.000 ARS"
       }
     }
     </script>
@@ -363,7 +363,7 @@
           "name": "¿Cuánto cuesta una página web?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depende del tipo de proyecto. Una landing page arranca desde $200.000 ARS, un sitio web corporativo desde $400.000 ARS, un e-commerce desde $530.000 ARS y una app o sistema interno desde $1.500.000 ARS. Podés simular tu presupuesto en la sección de Presupuestos."
+            "text": "Depende del tipo de proyecto. Una landing page arranca desde $320.000 ARS, un sitio web corporativo desde $830.000 ARS, un e-commerce desde $1.280.000 ARS y una app o sistema interno desde $3.840.000 ARS. Podés simular tu presupuesto en la sección de Presupuestos."
           }
         },
         {
@@ -770,6 +770,63 @@
         color: var(--fg);
     }
     .service-card__price span { color: var(--accent); }
+    /* grupos armados por JS: 4 por pantalla, el ultimo lleva el resto */
+    .services__grupo .services__grid { width: 100%; }
+
+
+    /* ===== OTROS SERVICIOS (30/11/2026) ===== */
+    .otros { margin-top: 56px; }
+    .otros__titulo { margin: 0 0 4px; font-family: var(--font-display); }
+    .otros__titulo strong { font-size: 20px; font-weight: 600; color: var(--fg); }
+    .otros__sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .otros__lista { list-style: none; padding: 0; margin: 0; max-width: 720px; }
+    .otros__fila { display: flex; justify-content: space-between; align-items: baseline;
+        gap: 18px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .otros__fila span { color: var(--muted); }
+    .otros__fila strong { font-family: var(--font-mono); font-weight: 500; color: var(--accent);
+        white-space: nowrap; }
+    .otros__fila strong em { font-style: normal; color: var(--faint); font-size: 12px;
+        text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+    @media (max-width: 560px) {
+        .otros__fila { flex-direction: column; gap: 2px; align-items: flex-start; }
+    }
+
+
+    /* ===== SERVICIOS: 2 grupos de 4 que se intercambian al scrollear (30/11/2026) ===== */
+    .services__escenario { position: relative; height: 230vh; }
+    .services__fijo { position: sticky; top: 0; height: 100vh; display: flex;
+        flex-direction: column; justify-content: center; overflow: hidden; }
+    .services__grupo { position: absolute; inset: 0; display: flex; flex-direction: column;
+        justify-content: center; transition: opacity .45s ease, transform .45s ease; }
+    .services__grupo[data-activo="false"] { opacity: 0; transform: translateY(26px); pointer-events: none; }
+    .services__grupo[data-activo="true"]  { opacity: 1; transform: none; }
+    .services__grupo-titulo { margin: 0 0 18px; font-family: var(--font-display); }
+    .services__grupo-titulo strong { font-size: 20px; font-weight: 600; color: var(--fg); }
+    .services__grupo-titulo span { color: var(--faint); font-size: 14px; margin-left: 10px; }
+    /* anclados abajo: en el flujo centrado las tarjetas (absolutas) los taparian */
+    .services__puntos { position: absolute; left: 0; right: 0; bottom: 54px;
+        display: flex; gap: 8px; justify-content: center; }
+    .services__puntos i { width: 7px; height: 7px; border-radius: 50%;
+        background: var(--border); transition: background .3s; }
+    .services__puntos i[data-on="true"] { background: var(--accent); }
+    .services__pista { position: absolute; left: 0; right: 0; bottom: 24px; margin: 0;
+        text-align: center; color: var(--faint); font-size: 13px; font-family: var(--font-mono); }
+    @media (max-width: 860px) {
+        .services__escenario { height: auto; }
+        .services__fijo { position: static; height: auto; display: block; }
+        .services__grupo { position: static; opacity: 1 !important; transform: none !important;
+            pointer-events: auto !important; margin-bottom: 44px; }
+        .services__puntos, .services__pista { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .services__grupo { transition: none; }
+        .services__escenario { height: auto; }
+        .services__fijo { position: static; height: auto; display: block; }
+        .services__grupo { position: static; opacity: 1 !important; transform: none !important;
+            pointer-events: auto !important; margin-bottom: 44px; }
+        .services__puntos, .services__pista { display: none; }
+    }
+
 
     /* ===== TARJETA DESTACADA (CRO: reduce parálisis de elección) ===== */
     .service-card--featured {
@@ -1250,8 +1307,13 @@
                 ¿Sos una agencia buscando partner técnico? Ver soluciones ↓
             </a>
         </div>
-        <div class="services__grid" data-od-id="services-grid">
-            <div class="service-card reveal" data-od-id="service-card-landing">
+        <div class="services__escenario" id="services-escenario">
+          <div class="services__fijo">
+
+            <section class="services__grupo" data-grupo="0" data-activo="true">
+              <p class="services__grupo-titulo"><strong data-i18n="services.g1.title">Sitios y plataformas</strong> <span data-i18n="services.g1.sub">Lo que necesita un negocio para vender online</span></p>
+              <div class="services__grid" data-od-id="services-grid">
+<div class="service-card reveal" data-od-id="service-card-landing">
             <span class="service-card__index">01</span>
             <h3 data-i18n="services.landing.title">Landing Page</h3>
             <p data-i18n="services.landing.desc">Una sola página construida para convertir. Ideal para campañas puntuales, lanzamientos o profesionales que necesitan un punto de contacto digital directo.</p>
@@ -1262,9 +1324,9 @@
                 <li>Configuración lista para campañas de Ads</li>
             </ul>
             <span class="service-card__badge" data-i18n="services.landing.badge">Conversión</span>
-            <p class="service-card__price" data-i18n="price.landing">Desde <span>$200.000 ARS</span></p>
+            <p class="service-card__price" data-i18n="price.landing">Desde <span>$320.000 ARS</span></p>
             </div>
-            <div class="service-card service-card--featured reveal" data-od-id="service-card-corporativo">
+<div class="service-card service-card--featured reveal" data-od-id="service-card-corporativo">
             <span class="service-card__recommended" data-i18n="services.mostchosen">Más elegido</span>
             <span class="service-card__index">02</span>
             <h3 data-i18n="services.corp.title">Sitio Web Corporativo</h3>
@@ -1276,9 +1338,9 @@
                 <li>Panel de administración sencillo</li>
             </ul>
             <span class="service-card__badge" data-i18n="services.corp.badge">Presencia profesional</span>
-            <p class="service-card__price" data-i18n="price.corp">Desde <span>$400.000 ARS</span></p>
+            <p class="service-card__price" data-i18n="price.corp">Desde <span>$830.000 ARS</span></p>
             </div>
-            <div class="service-card reveal" data-od-id="service-card-ecommerce">
+<div class="service-card reveal" data-od-id="service-card-ecommerce">
             <span class="service-card__index">03</span>
             <h3 data-i18n="services.ecommerce.title">E-Commerce</h3>
             <p data-i18n="services.ecommerce.desc">Tu tienda online lista para vender. Desde la experiencia de compra hasta el pago, todo optimizado para convertir visitantes en clientes.</p>
@@ -1289,9 +1351,74 @@
                 <li>Diseño responsive y rápido</li>
             </ul>
             <span class="service-card__badge" data-i18n="services.ecommerce.badge">Ventas online</span>
-            <p class="service-card__price" data-i18n="price.ecommerce">Desde <span>$530.000 ARS</span></p>
+            <p class="service-card__price" data-i18n="price.ecommerce">Desde <span>$1.280.000 ARS</span></p>
             </div>
-            <div class="service-card reveal" data-od-id="service-card-apps">
+            <div class="service-card reveal" data-od-id="service-card-campus">
+            <span class="service-card__index">04</span>
+            <h3 data-i18n="services.campus.title">Campus Virtual</h3>
+            <p data-i18n="services.campus.desc">Plataforma de cursos con alumnos, progreso y materiales. Para quien ensena y necesita dejar de coordinar todo por WhatsApp.</p>
+            <ul data-i18n="services.campus.list">
+                <li>Gestion de alumnos y cursos</li>
+                <li>Seguimiento de progreso</li>
+                <li>Material descargable y evaluaciones</li>
+                <li>Pagos y altas automatizadas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.campus.badge">Educacion</span>
+            <p class="service-card__price" data-i18n="price.campus">Desde <span>$1.250.000 ARS</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-campusavz">
+            <span class="service-card__index">05</span>
+            <h3 data-i18n="services.campusavz.title">Campus Virtual Avanzado</h3>
+            <p data-i18n="services.campusavz.desc">El campus con personalizaciones a medida y chatbot de consultas para tus alumnos.</p>
+            <ul data-i18n="services.campusavz.list">
+                <li>Todo lo del Campus Virtual</li>
+                <li>Personalizaciones a medida</li>
+                <li>Chatbot de consultas</li>
+                <li>Reportes de uso y progreso</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.campusavz.badge">Educación</span>
+            <p class="service-card__price" data-i18n="price.campusavz">Desde <span>$2.050.000 ARS</span></p>
+            </div>
+            <div class="service-card reveal" data-od-id="service-card-crm">
+            <span class="service-card__index">05</span>
+            <h3 data-i18n="services.crm.title">CRM</h3>
+            <p data-i18n="services.crm.desc">Gestion de contactos, oportunidades y seguimiento comercial, adaptada a como vende tu negocio y no al reves.</p>
+            <ul data-i18n="services.crm.list">
+                <li>Contactos y empresas en un solo lugar</li>
+                <li>Embudo de oportunidades</li>
+                <li>Historial de cada interaccion</li>
+                <li>Recordatorios y tareas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.crm.badge">Comercial</span>
+            <p class="service-card__price" data-i18n="price.crm">Desde <span>$1.120.000 ARS</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-crmmedida">
+            <span class="service-card__index">07</span>
+            <h3 data-i18n="services.crmmedida.title">CRM a medida</h3>
+            <p data-i18n="services.crmmedida.desc">El CRM adaptado por completo a como vende tu negocio, sin limite de contactos ni de embudos.</p>
+            <ul data-i18n="services.crmmedida.list">
+                <li>Contactos ilimitados</li>
+                <li>Multiples embudos de venta</li>
+                <li>Automatizaciones propias</li>
+                <li>Integracion con tus sistemas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.crmmedida.badge">Comercial</span>
+            <p class="service-card__price" data-i18n="price.crmmedida">Desde <span>$1.280.000 ARS</span></p>
+            </div>
+            <div class="service-card reveal" data-od-id="service-card-amedida">
+            <span class="service-card__index">07</span>
+            <h3 data-i18n="services.amedida.title">Sistema o Web a medida</h3>
+            <p data-i18n="services.amedida.desc">Cuando lo que necesitas no entra en ninguna categoria estandar y hay que disenarlo desde el problema real de tu operacion.</p>
+            <ul data-i18n="services.amedida.list">
+                <li>Relevamiento del proceso actual</li>
+                <li>Arquitectura disenada a medida</li>
+                <li>Integracion con sistemas existentes</li>
+                <li>Entrega por etapas funcionales</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.amedida.badge">A medida</span>
+            <p class="service-card__price" data-i18n="price.amedida">Desde <span>$2.080.000 ARS</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-apps">
             <span class="service-card__index">04</span>
             <h3 data-i18n="services.apps.title">Apps-Flutter-Ios</h3>
             <p data-i18n="services.apps.desc">Herramientas digitales para optimizar tu operación. Desde paneles de control hasta flujos de trabajo a medida.</p>
@@ -1302,8 +1429,73 @@
                 <li>Integración con tus herramientas existentes</li>
             </ul>
             <span class="service-card__badge" data-i18n="services.apps.badge">Eficiencia operativa</span>
-            <p class="service-card__price" data-i18n="price.apps">Desde <span>$1.500.000 ARS</span></p>
+            <p class="service-card__price" data-i18n="price.apps">Desde <span>$3.840.000 ARS</span></p>
             </div>
+            <div class="service-card reveal" data-od-id="service-card-automatizacion">
+            <span class="service-card__index">06</span>
+            <h3 data-i18n="services.automatizacion.title">Automatizacion de procesos</h3>
+            <p data-i18n="services.automatizacion.desc">Conectar lo que ya usas para que el trabajo repetido se haga solo: planillas, correos, mensajes y avisos.</p>
+            <ul data-i18n="services.automatizacion.list">
+                <li>Integracion entre tus herramientas</li>
+                <li>Tareas repetidas sin intervencion</li>
+                <li>Avisos automaticos por mail o WhatsApp</li>
+                <li>Registro de todo lo que ocurre</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.automatizacion.badge">Eficiencia</span>
+            <p class="service-card__price" data-i18n="price.automatizacion">Desde <span>$560.000 ARS</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-automedida">
+            <span class="service-card__index">11</span>
+            <h3 data-i18n="services.automedida.title">Automatizacion a medida</h3>
+            <p data-i18n="services.automedida.desc">Procesos propios automatizados de punta a punta, disenados sobre como trabaja tu equipo.</p>
+            <ul data-i18n="services.automedida.list">
+                <li>Relevamiento del proceso real</li>
+                <li>Automatizacion completa del flujo</li>
+                <li>Integracion entre varias herramientas</li>
+                <li>Monitoreo y avisos de error</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.automedida.badge">Eficiencia</span>
+            <p class="service-card__price" data-i18n="price.automedida">Desde <span>$1.280.000 ARS</span></p>
+            </div>
+              </div>
+            </section>
+
+            <div class="services__puntos" aria-hidden="true"><i data-on="true"></i><i data-on="false"></i></div>
+            <p class="services__pista" id="services-pista" data-i18n="services.pista">Segui bajando para ver sistemas y automatizacion</p>
+
+          </div>
+        </div>
+        </div>
+
+                <div class="otros" data-od-id="otros-servicios">
+          <p class="otros__titulo"><strong data-i18n="servicios.otros.title">Otros servicios</strong></p>
+          <p class="otros__sub" data-i18n="servicios.otros.sub">Trabajos acotados y tarifa por hora. Las primeras horas de un proyecto se cobran a la tarifa plena y, a partir de cierto volumen, con descuento. Te lo detallo en el presupuesto.</p>
+          <ul class="otros__lista">
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.migracion">Migración de hosting</span>
+                <strong><em>Desde</em> $105.000 ARS</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.mantenimiento">Mantenimiento de hosting</span>
+                <strong><em>Desde</em> $120.000 ARS</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.seo">Posicionamiento SEO</span>
+                <strong><em>Desde</em> $160.000 ARS</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.seoemp">Posicionamiento SEO empresarial</span>
+                <strong><em>Desde</em> $800.000 ARS</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.hora1">Hora de desarrollo · proyectos chicos</span>
+                <strong><em>Desde</em> $64.000/h ARS</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.hora2">Hora de desarrollo · proyectos grandes</span>
+                <strong><em>Desde</em> $40.000/h ARS</strong>
+              </li>
+          </ul>
         </div>
 
         <!-- ===== SECTORES / RUBROS (SEO long-tail, interactivo) ===== -->
@@ -2072,7 +2264,7 @@
         <div class="section-head">
             <p class="label" data-i18n="sim.label">Presupuestos</p>
             <h2 data-i18n="sim.title">Simulá el costo de tu proyecto</h2>
-            <p data-i18n="sim.subtitle">¿Cuánto cuesta una página web? Depende del tipo de proyecto: los precios arrancan desde $200.000 ARS. Seleccioná el tipo de servicio y obtené un presupuesto al instante.</p>
+            <p data-i18n="sim.subtitle">¿Cuánto cuesta una página web? Depende del tipo de proyecto: los precios arrancan desde $320.000 ARS. Seleccioná el tipo de servicio y obtené un presupuesto al instante.</p>
         </div>
 
         <div class="simulator__wrapper">
@@ -2149,7 +2341,7 @@
         <div class="faq__list" data-od-id="faq-list">
             <details class="faq__item" data-od-id="faq-item-precio">
                 <summary data-i18n="faq.precio.q">¿Cuánto cuesta una página web?</summary>
-                <p data-i18n="faq.precio.a">Depende del tipo de proyecto. Una landing page arranca desde $200.000 ARS, un sitio web corporativo desde $400.000 ARS, un e-commerce desde $530.000 ARS y una app o sistema interno desde $1.500.000 ARS. Podés simular tu presupuesto más arriba.</p>
+                <p data-i18n="faq.precio.a">Depende del tipo de proyecto. Una landing page arranca desde $320.000 ARS, un sitio web corporativo desde $830.000 ARS, un e-commerce desde $1.280.000 ARS y una app o sistema interno desde $3.840.000 ARS. Podés simular tu presupuesto más arriba.</p>
             </details>
             <details class="faq__item" data-od-id="faq-item-wordpress">
                 <summary data-i18n="faq.wordpress.q">¿Qué me conviene, WordPress o desarrollo a medida?</summary>
@@ -4204,5 +4396,78 @@ aria-label="Contactar por WhatsApp">
          en javascript.js, sección 4. -->
     <script src="javascript.min.js" defer></script>
 
-    </body>
+    
+
+
+
+<script>
+/* Servicios: agrupa las tarjetas de a 4 y las intercambia al scrollear.
+   El ultimo grupo se queda con el resto (11 -> 4-4-3). Si algo falla,
+   las tarjetas quedan visibles como grilla normal. */
+(function () {
+  var esc = document.getElementById('services-escenario');
+  if (!esc) return;
+  var POR_GRUPO = 4;
+  var cartas = Array.prototype.slice.call(esc.querySelectorAll('.service-card'));
+  if (!cartas.length) return;
+
+  var fijo = esc.querySelector('.services__fijo');
+  var viejos = esc.querySelectorAll('.services__grupo');
+  var tituloRef = viejos.length ? viejos[0].querySelector('.services__grupo-titulo') : null;
+  Array.prototype.forEach.call(viejos, function (g) { g.parentNode.removeChild(g); });
+
+  // se consulta antes del bucle: los grupos van insertados DELANTE de los
+  // puntos, si no los taparian al pintarse despues.
+  var cont = esc.querySelector('.services__puntos');
+  var total = Math.ceil(cartas.length / POR_GRUPO);
+  var grupos = [];
+  for (var g = 0; g < total; g++) {
+    var sec = document.createElement('section');
+    sec.className = 'services__grupo';
+    sec.setAttribute('data-grupo', g);
+    sec.setAttribute('data-activo', g === 0 ? 'true' : 'false');
+    if (tituloRef && g === 0) sec.appendChild(tituloRef.cloneNode(true));
+    var grid = document.createElement('div');
+    grid.className = 'services__grid';
+    cartas.slice(g * POR_GRUPO, (g + 1) * POR_GRUPO).forEach(function (c) { grid.appendChild(c); });
+    sec.appendChild(grid);
+    fijo.insertBefore(sec, cont || null);
+    grupos.push(sec);
+  }
+
+  if (cont) {
+    cont.innerHTML = '';
+    for (var k = 0; k < total; k++) {
+      var i = document.createElement('i');
+      i.setAttribute('data-on', k === 0 ? 'true' : 'false');
+      cont.appendChild(i);
+    }
+  }
+  var puntos = cont ? cont.querySelectorAll('i') : [];
+  esc.style.height = (total * 115) + 'vh';
+
+  var plano = window.matchMedia('(max-width:860px), (prefers-reduced-motion:reduce)');
+  var actual = -1;
+  function actualizar() {
+    if (plano.matches) return;
+    var caja = esc.getBoundingClientRect();
+    var recorrido = esc.offsetHeight - window.innerHeight;
+    var avance = recorrido > 0 ? (-caja.top / recorrido) : 0;
+    var i = Math.min(total - 1, Math.max(0, Math.floor(avance * total)));
+    if (i === actual) return;
+    actual = i;
+    grupos.forEach(function (s, k) { s.setAttribute('data-activo', k === i ? 'true' : 'false'); });
+    Array.prototype.forEach.call(puntos, function (p, k) { p.setAttribute('data-on', k === i ? 'true' : 'false'); });
+  }
+  var esperando = false;
+  window.addEventListener('scroll', function () {
+    if (esperando) return; esperando = true;
+    requestAnimationFrame(function () { actualizar(); esperando = false; });
+  }, { passive: true });
+  window.addEventListener('resize', function () { actual = -1; actualizar(); }, { passive: true });
+  actualizar();
+})();
+</script>
+
+</body>
     </html>

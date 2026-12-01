@@ -162,8 +162,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "price": "150",
-        "description": "From $150 USD"
+        "price": "200",
+        "description": "From USD 200"
       }
     }
     </script>
@@ -183,8 +183,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "price": "320",
-        "description": "From $320 USD"
+        "price": "520",
+        "description": "From USD 520"
       }
     }
     </script>
@@ -204,8 +204,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "price": "350",
-        "description": "From $350 USD"
+        "price": "800",
+        "description": "From USD 800"
       }
     }
     </script>
@@ -225,8 +225,8 @@
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "price": "1330",
-        "description": "From $1330 USD"
+        "price": "2400",
+        "description": "From USD 2400"
       }
     }
     </script>
@@ -261,7 +261,7 @@
           "name": "How much does a website cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the project type. A landing page starts from $150 USD, a corporate website from $320 USD, an e-commerce store from $350 USD, and an app or internal system from $1330 USD. You can run the simulator further down the page."
+            "text": "It depends on the project type. A landing page starts from USD 200, a corporate website from USD 520, an e-commerce store from USD 800, and an app or internal system from USD 2400. You can run the simulator further down the page."
           }
         },
         {
@@ -668,6 +668,63 @@
         color: var(--fg);
     }
     .service-card__price span { color: var(--accent); }
+    /* grupos armados por JS: 4 por pantalla, el ultimo lleva el resto */
+    .services__grupo .services__grid { width: 100%; }
+
+
+    /* ===== OTROS SERVICIOS (30/11/2026) ===== */
+    .otros { margin-top: 56px; }
+    .otros__titulo { margin: 0 0 4px; font-family: var(--font-display); }
+    .otros__titulo strong { font-size: 20px; font-weight: 600; color: var(--fg); }
+    .otros__sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .otros__lista { list-style: none; padding: 0; margin: 0; max-width: 720px; }
+    .otros__fila { display: flex; justify-content: space-between; align-items: baseline;
+        gap: 18px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .otros__fila span { color: var(--muted); }
+    .otros__fila strong { font-family: var(--font-mono); font-weight: 500; color: var(--accent);
+        white-space: nowrap; }
+    .otros__fila strong em { font-style: normal; color: var(--faint); font-size: 12px;
+        text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+    @media (max-width: 560px) {
+        .otros__fila { flex-direction: column; gap: 2px; align-items: flex-start; }
+    }
+
+
+    /* ===== SERVICIOS: 2 grupos de 4 que se intercambian al scrollear (30/11/2026) ===== */
+    .services__escenario { position: relative; height: 230vh; }
+    .services__fijo { position: sticky; top: 0; height: 100vh; display: flex;
+        flex-direction: column; justify-content: center; overflow: hidden; }
+    .services__grupo { position: absolute; inset: 0; display: flex; flex-direction: column;
+        justify-content: center; transition: opacity .45s ease, transform .45s ease; }
+    .services__grupo[data-activo="false"] { opacity: 0; transform: translateY(26px); pointer-events: none; }
+    .services__grupo[data-activo="true"]  { opacity: 1; transform: none; }
+    .services__grupo-titulo { margin: 0 0 18px; font-family: var(--font-display); }
+    .services__grupo-titulo strong { font-size: 20px; font-weight: 600; color: var(--fg); }
+    .services__grupo-titulo span { color: var(--faint); font-size: 14px; margin-left: 10px; }
+    /* anclados abajo: en el flujo centrado las tarjetas (absolutas) los taparian */
+    .services__puntos { position: absolute; left: 0; right: 0; bottom: 54px;
+        display: flex; gap: 8px; justify-content: center; }
+    .services__puntos i { width: 7px; height: 7px; border-radius: 50%;
+        background: var(--border); transition: background .3s; }
+    .services__puntos i[data-on="true"] { background: var(--accent); }
+    .services__pista { position: absolute; left: 0; right: 0; bottom: 24px; margin: 0;
+        text-align: center; color: var(--faint); font-size: 13px; font-family: var(--font-mono); }
+    @media (max-width: 860px) {
+        .services__escenario { height: auto; }
+        .services__fijo { position: static; height: auto; display: block; }
+        .services__grupo { position: static; opacity: 1 !important; transform: none !important;
+            pointer-events: auto !important; margin-bottom: 44px; }
+        .services__puntos, .services__pista { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .services__grupo { transition: none; }
+        .services__escenario { height: auto; }
+        .services__fijo { position: static; height: auto; display: block; }
+        .services__grupo { position: static; opacity: 1 !important; transform: none !important;
+            pointer-events: auto !important; margin-bottom: 44px; }
+        .services__puntos, .services__pista { display: none; }
+    }
+
 
     /* ===== TARJETA DESTACADA (CRO: reduce parálisis de elección) ===== */
     .service-card--featured {
@@ -1145,40 +1202,175 @@
             <p data-i18n="services.subtitle">A personalized approach with real results.</p>
             <a class="agency-badge" href="#rubros" data-od-id="agency-badge-services" data-i18n="services.agencybadge"><span class="agency-badge__dot"></span>Are you an agency looking for a technical partner? See solutions ↓</a>
         </div>
-        <div class="services__grid" data-od-id="services-grid">
-            <div class="service-card reveal" data-od-id="service-card-landing">
+        <div class="services__escenario" id="services-escenario">
+          <div class="services__fijo">
+
+            <section class="services__grupo" data-grupo="0" data-activo="true">
+              <p class="services__grupo-titulo"><strong data-i18n="services.g1.title">Websites and platforms</strong> <span data-i18n="services.g1.sub">What a business needs to sell online</span></p>
+              <div class="services__grid" data-od-id="services-grid">
+<div class="service-card reveal" data-od-id="service-card-landing">
             <span class="service-card__index">01</span>
             <h3 data-i18n="services.landing.title">Landing Page</h3>
             <p data-i18n="services.landing.desc">A single page built to convert. Ideal for specific campaigns, launches, or professionals who need a direct digital point of contact.</p>
             <ul data-i18n="services.landing.list"><li>Focused on a single visitor action</li><li>Lightweight, fast mobile loading</li><li>Form integrated with your CRM or email</li><li>Ready to plug into Ads campaigns</li></ul>
             <span class="service-card__badge" data-i18n="services.landing.badge">Conversion</span>
-            <p class="service-card__price" data-i18n="price.landing">From <span>$150 USD</span></p>
+            <p class="service-card__price" data-i18n="price.landing">From <span>USD 200</span></p>
             </div>
-            <div class="service-card service-card--featured reveal" data-od-id="service-card-corporativo">
+<div class="service-card service-card--featured reveal" data-od-id="service-card-corporativo">
             <span class="service-card__recommended" data-i18n="services.mostchosen">Most popular</span>
             <span class="service-card__index">02</span>
             <h3 data-i18n="services.corp.title">Corporate Website</h3>
             <p data-i18n="services.corp.desc">Your complete digital identity. Ideal for companies that need a professional presence, to showcase their team and services, and build trust.</p>
             <ul data-i18n="services.corp.list"><li>Brand design and user experience</li><li>Multi-page structure (about, services, blog)</li><li>Optimized for SEO and speed</li><li>Simple admin panel</li></ul>
             <span class="service-card__badge" data-i18n="services.corp.badge">Professional presence</span>
-            <p class="service-card__price" data-i18n="price.corp">From <span>$320 USD</span></p>
+            <p class="service-card__price" data-i18n="price.corp">From <span>USD 520</span></p>
             </div>
-            <div class="service-card reveal" data-od-id="service-card-ecommerce">
+<div class="service-card reveal" data-od-id="service-card-ecommerce">
             <span class="service-card__index">03</span>
             <h3 data-i18n="services.ecommerce.title">E-Commerce</h3>
             <p data-i18n="services.ecommerce.desc">Your online store, ready to sell. From the shopping experience to checkout, everything optimized to turn visitors into customers.</p>
             <ul data-i18n="services.ecommerce.list"><li>Product catalog with filters</li><li>Shopping cart and payment gateway</li><li>Inventory and order management</li><li>Fast, responsive design</li></ul>
             <span class="service-card__badge" data-i18n="services.ecommerce.badge">Online sales</span>
-            <p class="service-card__price" data-i18n="price.ecommerce">From <span>$350 USD</span></p>
+            <p class="service-card__price" data-i18n="price.ecommerce">From <span>USD 800</span></p>
             </div>
-            <div class="service-card reveal" data-od-id="service-card-apps">
+            <div class="service-card reveal" data-od-id="service-card-campus">
+            <span class="service-card__index">04</span>
+            <h3 data-i18n="services.campus.title">Campus Virtual</h3>
+            <p data-i18n="services.campus.desc">Plataforma de cursos con alumnos, progreso y materiales. Para quien ensena y necesita dejar de coordinar todo por WhatsApp.</p>
+            <ul data-i18n="services.campus.list">
+                <li>Gestion de alumnos y cursos</li>
+                <li>Seguimiento de progreso</li>
+                <li>Material descargable y evaluaciones</li>
+                <li>Pagos y altas automatizadas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.campus.badge">Educacion</span>
+            <p class="service-card__price" data-i18n="price.campus">From <span>USD 780</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-campusavz">
+            <span class="service-card__index">05</span>
+            <h3 data-i18n="services.campusavz.title">Advanced Virtual Campus</h3>
+            <p data-i18n="services.campusavz.desc">El campus con personalizaciones a medida y chatbot de consultas para tus alumnos.</p>
+            <ul data-i18n="services.campusavz.list">
+                <li>Todo lo del Campus Virtual</li>
+                <li>Personalizaciones a medida</li>
+                <li>Chatbot de consultas</li>
+                <li>Reportes de uso y progreso</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.campusavz.badge">Education</span>
+            <p class="service-card__price" data-i18n="price.campusavz">From <span>USD 1.280</span></p>
+            </div>
+            <div class="service-card reveal" data-od-id="service-card-crm">
+            <span class="service-card__index">05</span>
+            <h3 data-i18n="services.crm.title">CRM</h3>
+            <p data-i18n="services.crm.desc">Gestion de contactos, oportunidades y seguimiento comercial, adaptada a como vende tu negocio y no al reves.</p>
+            <ul data-i18n="services.crm.list">
+                <li>Contactos y empresas en un solo lugar</li>
+                <li>Embudo de oportunidades</li>
+                <li>Historial de cada interaccion</li>
+                <li>Recordatorios y tareas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.crm.badge">Comercial</span>
+            <p class="service-card__price" data-i18n="price.crm">From <span>USD 700</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-crmmedida">
+            <span class="service-card__index">07</span>
+            <h3 data-i18n="services.crmmedida.title">Custom CRM</h3>
+            <p data-i18n="services.crmmedida.desc">El CRM adaptado por completo a como vende tu negocio, sin limite de contactos ni de embudos.</p>
+            <ul data-i18n="services.crmmedida.list">
+                <li>Contactos ilimitados</li>
+                <li>Multiples embudos de venta</li>
+                <li>Automatizaciones propias</li>
+                <li>Integracion con tus sistemas</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.crmmedida.badge">Sales</span>
+            <p class="service-card__price" data-i18n="price.crmmedida">From <span>USD 800</span></p>
+            </div>
+            <div class="service-card reveal" data-od-id="service-card-amedida">
+            <span class="service-card__index">07</span>
+            <h3 data-i18n="services.amedida.title">Sistema o Web a medida</h3>
+            <p data-i18n="services.amedida.desc">Cuando lo que necesitas no entra en ninguna categoria estandar y hay que disenarlo desde el problema real de tu operacion.</p>
+            <ul data-i18n="services.amedida.list">
+                <li>Relevamiento del proceso actual</li>
+                <li>Arquitectura disenada a medida</li>
+                <li>Integracion con sistemas existentes</li>
+                <li>Entrega por etapas funcionales</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.amedida.badge">A medida</span>
+            <p class="service-card__price" data-i18n="price.amedida">From <span>USD 1.300</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-apps">
             <span class="service-card__index">04</span>
             <h3 data-i18n="services.apps.title">Apps & Internal Systems</h3>
             <p data-i18n="services.apps.desc">Digital tools to optimize your operation. From dashboards to custom workflows.</p>
             <ul data-i18n="services.apps.list"><li>Real-time dashboards and reports</li><li>Internal process automation</li><li>User and role management</li><li>Integration with your existing tools</li></ul>
             <span class="service-card__badge" data-i18n="services.apps.badge">Operational efficiency</span>
-            <p class="service-card__price" data-i18n="price.apps">From <span>$1330 USD</span></p>
+            <p class="service-card__price" data-i18n="price.apps">From <span>USD 2.400</span></p>
             </div>
+            <div class="service-card reveal" data-od-id="service-card-automatizacion">
+            <span class="service-card__index">06</span>
+            <h3 data-i18n="services.automatizacion.title">Automatizacion de procesos</h3>
+            <p data-i18n="services.automatizacion.desc">Conectar lo que ya usas para que el trabajo repetido se haga solo: planillas, correos, mensajes y avisos.</p>
+            <ul data-i18n="services.automatizacion.list">
+                <li>Integracion entre tus herramientas</li>
+                <li>Tareas repetidas sin intervencion</li>
+                <li>Avisos automaticos por mail o WhatsApp</li>
+                <li>Registro de todo lo que ocurre</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.automatizacion.badge">Eficiencia</span>
+            <p class="service-card__price" data-i18n="price.automatizacion">From <span>USD 350</span></p>
+            </div>
+<div class="service-card reveal" data-od-id="service-card-automedida">
+            <span class="service-card__index">11</span>
+            <h3 data-i18n="services.automedida.title">Custom automation</h3>
+            <p data-i18n="services.automedida.desc">Procesos propios automatizados de punta a punta, disenados sobre como trabaja tu equipo.</p>
+            <ul data-i18n="services.automedida.list">
+                <li>Relevamiento del proceso real</li>
+                <li>Automatizacion completa del flujo</li>
+                <li>Integracion entre varias herramientas</li>
+                <li>Monitoreo y avisos de error</li>
+            </ul>
+            <span class="service-card__badge" data-i18n="services.automedida.badge">Efficiency</span>
+            <p class="service-card__price" data-i18n="price.automedida">From <span>USD 800</span></p>
+            </div>
+              </div>
+            </section>
+
+            <div class="services__puntos" aria-hidden="true"><i data-on="true"></i><i data-on="false"></i></div>
+            <p class="services__pista" id="services-pista" data-i18n="services.pista">Keep scrolling for systems and automation</p>
+
+          </div>
+        </div>
+        </div>
+
+                <div class="otros" data-od-id="otros-servicios">
+          <p class="otros__titulo"><strong data-i18n="servicios.otros.title">Other services</strong></p>
+          <p class="otros__sub" data-i18n="servicios.otros.sub">Scoped work and hourly rate. The first hours of a project are billed at the full rate and, beyond a certain volume, at a discount. Detailed in your quote.</p>
+          <ul class="otros__lista">
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.migracion">Migration to new hosting</span>
+                <strong><em>From</em> USD 65</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.mantenimiento">Hosting maintenance</span>
+                <strong><em>From</em> USD 75</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.seo">SEO optimization</span>
+                <strong><em>From</em> USD 100</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.seoemp">Enterprise SEO</span>
+                <strong><em>From</em> USD 500</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.hora1">Development hour · small projects</span>
+                <strong><em>From</em> USD 40/h</strong>
+              </li>
+              <li class="otros__fila">
+                <span data-i18n="servicios.otros.hora2">Development hour · large projects</span>
+                <strong><em>From</em> USD 25/h</strong>
+              </li>
+          </ul>
         </div>
 
         <!-- ===== SECTORES / RUBROS (SEO long-tail, interactivo) ===== -->
@@ -1890,7 +2082,7 @@
         <div class="section-head">
             <p class="label" data-i18n="sim.label">Pricing</p>
             <h2 data-i18n="sim.title">Estimate the cost of your project</h2>
-            <p data-i18n="sim.subtitle">How much does a website cost? It depends on the project type: prices start from $150 USD. Select the service type and get an instant estimate.</p>
+            <p data-i18n="sim.subtitle">How much does a website cost? It depends on the project type: prices start from USD 200. Select the service type and get an instant estimate.</p>
         </div>
 
         <div class="simulator__wrapper">
@@ -1967,7 +2159,7 @@
         <div class="faq__list" data-od-id="faq-list">
             <details class="faq__item" data-od-id="faq-item-precio">
                 <summary data-i18n="faq.precio.q">How much does a website cost?</summary>
-                <p data-i18n="faq.precio.a">It depends on the project type. A landing page starts from $150 USD, a corporate website from $320 USD, an e-commerce store from $350 USD, and an app or internal system from $1330 USD. You can run the simulator above.</p>
+                <p data-i18n="faq.precio.a">It depends on the project type. A landing page starts from USD 200, a corporate website from USD 520, an e-commerce store from USD 800, and an app or internal system from USD 2400. You can run the simulator above.</p>
             </details>
             <details class="faq__item" data-od-id="faq-item-wordpress">
                 <summary data-i18n="faq.wordpress.q">What's better for me, WordPress or custom development?</summary>
@@ -3935,5 +4127,78 @@ aria-label="Contactar por WhatsApp">
          en javascript.js, sección 4. -->
     <script src="/javascript.js" defer></script>
 
-    </body>
+    
+
+
+
+<script>
+/* Servicios: agrupa las tarjetas de a 4 y las intercambia al scrollear.
+   El ultimo grupo se queda con el resto (11 -> 4-4-3). Si algo falla,
+   las tarjetas quedan visibles como grilla normal. */
+(function () {
+  var esc = document.getElementById('services-escenario');
+  if (!esc) return;
+  var POR_GRUPO = 4;
+  var cartas = Array.prototype.slice.call(esc.querySelectorAll('.service-card'));
+  if (!cartas.length) return;
+
+  var fijo = esc.querySelector('.services__fijo');
+  var viejos = esc.querySelectorAll('.services__grupo');
+  var tituloRef = viejos.length ? viejos[0].querySelector('.services__grupo-titulo') : null;
+  Array.prototype.forEach.call(viejos, function (g) { g.parentNode.removeChild(g); });
+
+  // se consulta antes del bucle: los grupos van insertados DELANTE de los
+  // puntos, si no los taparian al pintarse despues.
+  var cont = esc.querySelector('.services__puntos');
+  var total = Math.ceil(cartas.length / POR_GRUPO);
+  var grupos = [];
+  for (var g = 0; g < total; g++) {
+    var sec = document.createElement('section');
+    sec.className = 'services__grupo';
+    sec.setAttribute('data-grupo', g);
+    sec.setAttribute('data-activo', g === 0 ? 'true' : 'false');
+    if (tituloRef && g === 0) sec.appendChild(tituloRef.cloneNode(true));
+    var grid = document.createElement('div');
+    grid.className = 'services__grid';
+    cartas.slice(g * POR_GRUPO, (g + 1) * POR_GRUPO).forEach(function (c) { grid.appendChild(c); });
+    sec.appendChild(grid);
+    fijo.insertBefore(sec, cont || null);
+    grupos.push(sec);
+  }
+
+  if (cont) {
+    cont.innerHTML = '';
+    for (var k = 0; k < total; k++) {
+      var i = document.createElement('i');
+      i.setAttribute('data-on', k === 0 ? 'true' : 'false');
+      cont.appendChild(i);
+    }
+  }
+  var puntos = cont ? cont.querySelectorAll('i') : [];
+  esc.style.height = (total * 115) + 'vh';
+
+  var plano = window.matchMedia('(max-width:860px), (prefers-reduced-motion:reduce)');
+  var actual = -1;
+  function actualizar() {
+    if (plano.matches) return;
+    var caja = esc.getBoundingClientRect();
+    var recorrido = esc.offsetHeight - window.innerHeight;
+    var avance = recorrido > 0 ? (-caja.top / recorrido) : 0;
+    var i = Math.min(total - 1, Math.max(0, Math.floor(avance * total)));
+    if (i === actual) return;
+    actual = i;
+    grupos.forEach(function (s, k) { s.setAttribute('data-activo', k === i ? 'true' : 'false'); });
+    Array.prototype.forEach.call(puntos, function (p, k) { p.setAttribute('data-on', k === i ? 'true' : 'false'); });
+  }
+  var esperando = false;
+  window.addEventListener('scroll', function () {
+    if (esperando) return; esperando = true;
+    requestAnimationFrame(function () { actualizar(); esperando = false; });
+  }, { passive: true });
+  window.addEventListener('resize', function () { actual = -1; actualizar(); }, { passive: true });
+  actualizar();
+})();
+</script>
+
+</body>
     </html>
