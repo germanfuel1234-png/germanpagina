@@ -1,6 +1,6 @@
 # Rodríguez Germán — Desarrollo Web
 
-> Programador freelance con base en Buenos Aires (Zona Oeste), Argentina. Desarrollo web a medida: landing pages, sitios corporativos, e-commerce y apps/sistemas internos. Trabaja de forma remota con clientes de toda Argentina. Precios desde $100.000 ARS.
+> Programador freelance con base en Buenos Aires (Zona Oeste), Argentina. Desarrollo web a medida: landing pages, sitios corporativos, e-commerce y apps/sistemas internos. Trabaja de forma remota con clientes de toda Argentina. Precios desde $320.000 ARS (USD 200).
 
 Stack principal: Python, PHP, HTML/CSS, JavaScript, Flutter. También ofrece automatización de procesos, bots, scraping y desarrollo de apps móviles.
 
